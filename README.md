@@ -5,7 +5,7 @@
 配色、顶栏、侧边栏、贡献图、标签云、站点动态、角色墙、页脚顺序、404 版式都与静态站点保持一致。原来靠后端提供的接口，改成在 Hugo 构建时由模板生成静态 JSON（`/data/content.json`、`/data/search-index.json`），所以**不需要任何后端**。
 
 > 本仓库只有主题本体，与站点仓库 / Hexo 版主题各自独立：
-> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/xgnw/blog)
+> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`halo-theme-github-static`](https://github.com/xgnw/halo-theme-github-static)
 > - Hexo 版主题：[`hexo-theme-github`](https://github.com/xgnw/hexo-theme-github)
 
 
