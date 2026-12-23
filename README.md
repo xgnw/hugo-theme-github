@@ -104,6 +104,17 @@ Hugo 是按**目录**决定版式的，所以有三个固定 section 名：
 
 其它常用参数：`params.profile`（头像、名字、状态 emoji、资料行）、`params.sidebar`（标签云 / 分类 / 恩爱计时）、`params.header`（时钟、天气）、`params.home`（最新文章数、贡献图语言、动态条数）、`params.comments`（giscus）、`params.characters`、`params.not_found`、`params.styles`。
 
+## 侧栏站点路牌
+
+左侧栏「更多信息」区第一块是站点路牌（蓝色牌头 + 西/东 箭头循环切换），数据写在 `layouts/partials/sidebar.html` 的 `<script type="application/json" data-location-data>` 中：
+
+```json
+[
+  { "text": "我在贵州很想你", "name": "83小驿站站", "sub": "主站 · 记录生活灵感", "url": "https://888333.xyz/", "avatar": "" }
+]
+```
+
+`text` 牌头大字、`name` 站点名、`sub` 副标题（空则隐藏）、`url` 链接（空则不可点）、`avatar` 小头像（空则隐藏）。样式类 `.sidebar-locnav`，跟随亮/暗色自动适配。
 ## 静态数据接口（关键）
 
 `layouts/partials/publish-data.html` 在首页渲染时把数据组织成与原站点一致的 Halo 结构，再用 `resources.FromString` + `.Publish` 写到：
