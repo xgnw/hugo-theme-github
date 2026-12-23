@@ -107,6 +107,26 @@ summaryLength = 120
       person_two_name = ""
       person_two_avatar = ""
 
+    [params.sidebar.signpost]
+      enabled = true
+      [[params.sidebar.signpost.locations]]
+        text = "我在武汉很想你"
+        name = "爸比娃娃的自留地"
+        sub = "主站 · 记录生活灵感"
+        url = "https://888333.xyz/"
+        avatar = ""
+      [[params.sidebar.signpost.locations]]
+        text = "我在安徽很想你"
+        name = "安庆分站"
+        sub = "长江之畔"
+        url = ""
+        avatar = ""
+      [[params.sidebar.signpost.locations]]
+        text = "我在四川很想你"
+        name = "成都分站"
+        sub = "天府之国"
+        url = ""
+        avatar = "https://api.dicebear.com/7.x/identicon/svg?seed=chengdu"
   # ---------------- 顶栏工具 ----------------
   [params.header]
     clock = true
