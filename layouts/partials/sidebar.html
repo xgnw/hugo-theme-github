@@ -18,17 +18,20 @@
     <h1 class="profile-name">{{ $name }}</h1>
     <p class="profile-username">{{ $username }}</p>
     <ul class="profile-meta">
-      {{- range ($profile.meta | default slice) }}
-        {{- if .text }}
-      <li>
-        <iconify-icon class="meta-icon" icon="{{ .icon | default "octicon:info-16" }}"></iconify-icon>
-        {{- if .url }}
-        <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}>{{ .text }}</a>
-        {{- else }}
-        <span>{{ .text }}</span>
-        {{- end }}
+      {{- if $profile.social }}
+      <li class="profile-social-row">
+        <ul class="profile-social">
+          {{- range $profile.social }}
+            {{- if .icon }}
+          <li>
+            <a href="{{ .url | default "#" }}" title="{{ .label }}" aria-label="{{ .label }}"{{ if hasPrefix (.url | default "") "http" }} target="_blank" rel="noreferrer"{{ end }}>
+              <iconify-icon icon="{{ .icon | safeURL }}"></iconify-icon>
+            </a>
+          </li>
+            {{- end }}
+          {{- end }}
+        </ul>
       </li>
-        {{- end }}
       {{- end }}
       {{- if ne $profile.show_stats false }}
       <li class="profile-stats-row">

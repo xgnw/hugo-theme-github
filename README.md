@@ -120,6 +120,21 @@ Hugo 是按**目录**决定版式的，所以有三个固定 section 名：
 ```
 
 列表第一项默认显示，点「东」按列表顺序往后切。
+
+## 侧栏社交图标
+
+头像名字下方是一排 28×28 的社交图标（`.profile-social`），悬停显示名称、变主题蓝并带浅灰底。配置：
+
+```toml
+[params.profile]
+  social = [
+    { icon = "octicon:mark-github-16", label = "GitHub", url = "https://github.com/xgnw" },
+    { icon = "octicon:mail-16", label = "邮箱", url = "mailto:you@example.com" },
+    { icon = "octicon:rss-16", label = "RSS", url = "/index.xml" },
+  ]
+```
+
+`icon` 必须是离线图标包内已有的名字，`http(s)` 链接会新窗口打开。原来是 `params.profile.meta` 文字行，现已由社交图标行取代。
 ## 静态数据接口（关键）
 
 `layouts/partials/publish-data.html` 在首页渲染时把数据组织成与原站点一致的 Halo 结构，再用 `resources.FromString` + `.Publish` 写到：
