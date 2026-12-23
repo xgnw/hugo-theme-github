@@ -5,8 +5,8 @@
 配色、顶栏、侧边栏、贡献图、标签云、站点动态、角色墙、页脚顺序、404 版式都与静态站点保持一致。原来靠后端提供的接口，改成在 Hugo 构建时由模板生成静态 JSON（`/data/content.json`、`/data/search-index.json`），所以**不需要任何后端**。
 
 > 本仓库只有主题本体，与站点仓库 / Hexo 版主题各自独立：
-> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/babiwwa/blog)
-> - Hexo 版主题：[`hexo-theme-github`](https://github.com/babiwwa/hexo-theme-github)
+> - 站点（Halo 静态化版，a.432600.xyz 的源码）：[`blog`](https://github.com/xgnw/blog)
+> - Hexo 版主题：[`hexo-theme-github`](https://github.com/xgnw/hexo-theme-github)
 
 
 ## 环境要求
@@ -21,7 +21,7 @@
 cp -r hugo-theme-github your-site/themes/
 
 # 方式二：git submodule
-git submodule add https://github.com/babiwwa/hugo-theme-github your-site/themes/hugo-theme-github
+git submodule add https://github.com/xgnw/hugo-theme-github your-site/themes/hugo-theme-github
 ```
 
 站点 `hugo.toml` 里至少需要：
