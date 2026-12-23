@@ -1,0 +1,39 @@
+{{- $url := . -}}
+{{- $icons := site.Params.icons | default dict -}}
+{{- $defaults := dict
+  "home" "octicon:home-16"
+  "posts" "octicon:repo-16"
+  "tags" "octicon:tag-16"
+  "categories" "octicon:file-directory-16"
+  "characters" "octicon:people-16"
+  "about" "octicon:person-16"
+  "links" "ri:links-line"
+  "photos" "lineicons:photos"
+  "moments" "mingcute:moment-line"
+  "message" "tabler:message"
+  "sponsor" "iconoven:sponsor-tag"
+  "love" "octicon:heart-16"
+  "works" "octicon:apps-16"
+  "fallback" "octicon:star-16" -}}
+{{- $key := "fallback" -}}
+{{- if eq $url "/" -}}{{- $key = "home" -}}
+{{- else if hasPrefix $url "/archives" -}}{{- $key = "posts" -}}
+{{- else if hasPrefix $url "/tags" -}}{{- $key = "tags" -}}
+{{- else if hasPrefix $url "/categories" -}}{{- $key = "categories" -}}
+{{- else if hasPrefix $url "/characters" -}}{{- $key = "characters" -}}
+{{- else if hasPrefix $url "/about" -}}{{- $key = "about" -}}
+{{- else if hasPrefix $url "/links" -}}{{- $key = "links" -}}
+{{- else if hasPrefix $url "/photos" -}}{{- $key = "photos" -}}
+{{- else if hasPrefix $url "/works" -}}{{- $key = "works" -}}
+{{- else if hasPrefix $url "/moments" -}}{{- $key = "moments" -}}
+{{- else if hasPrefix $url "/message" -}}{{- $key = "message" -}}
+{{- else if hasPrefix $url "/sponsor" -}}{{- $key = "sponsor" -}}
+{{- else if hasPrefix $url "/love" -}}{{- $key = "love" -}}
+{{- end -}}
+{{- $custom := "" -}}
+{{- range ($icons.custom | default slice) -}}
+  {{- if eq .path $url -}}{{- $custom = .icon -}}{{- end -}}
+{{- end -}}
+{{- if $custom -}}{{- $custom -}}
+{{- else if index $icons $key -}}{{- index $icons $key -}}
+{{- else -}}{{- index $defaults $key -}}{{- end -}}

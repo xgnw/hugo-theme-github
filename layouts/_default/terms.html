@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<ul class="{{ if eq .Data.Plural "tags" }}tag-list{{ else }}category-list{{ end }}" data-taxonomy-page-list data-taxonomy-kind="{{ .Data.Plural }}"></ul>
+<p class="taxonomy-list-empty" data-taxonomy-page-empty hidden>{{ if eq .Data.Plural "tags" }}暂无标签。{{ else }}暂无分类。{{ end }}</p>
+{{ end }}

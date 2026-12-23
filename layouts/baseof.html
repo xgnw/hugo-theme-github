@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang | default "zh-CN" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+{{ $styles := site.Params.styles | default dict }}
+{{ $full := or (eq .Type "characters") (eq .Kind "404") }}
+<body style="--configured-page-bg: {{ $styles.background_color | default "#ffffff" }}; --configured-accent: {{ $styles.accent_color | default "#0969da" }};{{ with $styles.background_image }} --configured-background-image: url({{ . }});{{ end }}" class="{{ if and site.Params.announcement site.Params.announcement.prayer_mode }}is-prayer-mode{{ end }}">
+  {{ partial "header.html" . }}
+
+  <main class="site-main github-shell{{ if $full }} github-shell-full{{ end }}">
+    {{ partial "sidebar.html" . }}
+    <div class="content-column{{ if $full }} content-column-full{{ end }}{{ if eq .Kind "404" }} not-found-column{{ end }}">
+      {{ block "main" . }}{{ end }}
+    </div>
+  </main>
+
+  {{ if or (eq .Type "posts") (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") }}
+  <button class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden data-back-to-top>
+    <span class="back-to-top-icon" aria-hidden="true">
+      <iconify-icon icon="icon-park-outline:to-top"></iconify-icon>
+    </span>
+  </button>
+  {{ end }}
+
+  {{ partial "footer.html" . }}
+</body>
+</html>

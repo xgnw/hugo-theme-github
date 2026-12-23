@@ -1,0 +1,174 @@
+# ============================================================
+# GitHub 风格 Hugo 主题 · 示例站点配置
+# 复制本文件到你的站点根目录（改名为 hugo.toml），再按需修改
+# ============================================================
+
+baseURL = "https://example.com/"
+title = "我的博客"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+theme = "hugo-theme-github"
+
+# 关闭默认摘要分隔符，摘要由主题统一截取
+summaryLength = 120
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    # 主题 CSS 按 GitHub 风格处理裸 pre/code，若开启行号会出现双列错位
+    lineNos = false
+    noClasses = false
+
+[permalinks]
+  posts = "/posts/:slug/"
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+  taxonomy = ["HTML"]
+  term = ["HTML"]
+
+[menu]
+  [[menu.main]]
+    name = "首页"
+    url = "/"
+    weight = 10
+  [[menu.main]]
+    name = "文章"
+    url = "/archives/"
+    weight = 20
+  [[menu.main]]
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    name = "分类"
+    url = "/categories/"
+    weight = 40
+  [[menu.main]]
+    name = "角色"
+    url = "/characters/"
+    weight = 50
+    [menu.main.params]
+      icon = "octicon:people-16"
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 60
+
+[params]
+  description = "记录运维、折腾与生活"
+  menu_show_post_count = true
+
+  # ---------------- 顶部导航图标（留空按路径自动匹配） ----------------
+  [params.icons]
+    custom = []
+    # [[params.icons.custom]]
+    #   path = "/characters"
+    #   icon = "octicon:people-16"
+
+  # ---------------- 个人信息 ----------------
+  [params.profile]
+    name = ""
+    username = ""
+    avatar = ""
+    status = "💻"
+    show_stats = true
+    meta = []
+    # [[params.profile.meta]]
+    #   text = "武汉"
+    #   icon = "octicon:location-16"
+    #   url = ""
+
+  # ---------------- 公告条 ----------------
+  [params.announcement]
+    enabled = false
+    content = ""
+
+  # ---------------- 侧边栏 ----------------
+  [params.sidebar]
+    show_tags = true
+    tag_animation = "globe"
+    tag_limit = 40
+    show_categories = true
+    category_limit = 20
+    wechat_qrcode = ""
+    [params.sidebar.love]
+      enabled = false
+      start_date = ""
+      person_one_name = ""
+      person_one_avatar = ""
+      person_two_name = ""
+      person_two_avatar = ""
+
+  # ---------------- 顶栏工具 ----------------
+  [params.header]
+    clock = true
+    [params.header.weather]
+      enabled = false
+      location = "武汉"
+      auto_location = true
+
+  # ---------------- 页脚（顺序可任意调整） ----------------
+  [params.footer]
+    order = ["copyright", "halo", "records", "provider", "runtime"]
+    halo_text = ""
+    icp_number = ""
+    public_security_number = ""
+    provider_name = ""
+    provider_url = ""
+    provider_logo = ""
+    site_start_time = ""
+
+  # ---------------- 首页 ----------------
+  [params.home]
+    latest_count = 4
+    contribution_graph = true
+    contribution_graph_english = false
+    activity_limit = 6
+
+  # ---------------- 关于页 ----------------
+  [params.about]
+    intro = ""
+    tags = []
+    skills = []
+    history = ""
+    promise_title = "十年之约"
+    promise_subtitle = "十年之约，写给这座博客，也写给未来的自己。"
+    promise_start = ""
+    promise_end = ""
+    contacts = []
+
+  # ---------------- 评论（默认 giscus） ----------------
+  [params.comments]
+    enabled = false
+    provider = "giscus"
+    repo = ""
+    repo_id = ""
+    category = "Announcements"
+    category_id = ""
+    mapping = "pathname"
+    lang = "zh-CN"
+
+  # ---------------- 角色墙 ----------------
+  [params.characters]
+    title = "角色墙"
+    subtitle = "点头像选中，再点一次打开萌娘百科词条"
+    wiki_base = "https://zh.moegirl.org.cn/"
+
+  # ---------------- 404 ----------------
+  [params.not_found]
+    title = "这里什么都没有"
+    description = "页面可能已经被移动、删除，或者链接拼错了。"
+
+  # ---------------- 样式 ----------------
+  [params.styles]
+    background_color = "#ffffff"
+    accent_color = "#0969da"
+    background_image = ""

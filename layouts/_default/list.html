@@ -1,0 +1,9 @@
+{{ define "main" }}
+{{ $pag := .Paginate .Pages 10 }}
+<ul class="post-list">
+  {{ range $pag.Pages }}
+  {{ partial "post-card.html" . }}
+  {{ end }}
+</ul>
+{{ partial "pagination.html" . }}
+{{ end }}

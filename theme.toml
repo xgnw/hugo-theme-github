@@ -1,0 +1,12 @@
+name = "GitHub"
+license = "MIT"
+description = "GitHub 风格个人博客主题（由 halo-theme-github 静态站移植）：顶部仓库式导航、个人资料侧栏、贡献图、站内搜索、暗色模式、角色墙。"
+homepage = "https://a.432600.xyz"
+demosite = "https://a.432600.xyz"
+tags = ["blog", "github", "responsive", "dark", "search"]
+features = ["blog", "taxonomies", "search", "dark-mode", "characters"]
+min_version = "0.120.0"
+
+[author]
+  name = "爸比娃娃"
+  homepage = "https://a.432600.xyz"

@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article>
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+  </header>
+  <div class="article-content">{{ .Content }}</div>
+</article>
+{{- if site.Params.comments.enabled }}
+<div id="page-comments">
+  {{ partial "comments.html" "SinglePage" }}
+</div>
+{{- end }}
+{{ end }}

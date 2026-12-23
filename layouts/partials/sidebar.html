@@ -1,0 +1,111 @@
+{{- $p := site.Params -}}
+{{- $profile := $p.profile | default dict -}}
+{{- $sidebar := $p.sidebar | default dict -}}
+{{- $logo := $profile.avatar | default $p.logo | default "/avatar.svg" -}}
+{{- $name := $profile.name | default site.Title -}}
+{{- $username := $profile.username | default site.Params.description | default "hugo" -}}
+{{- $postCount := len (where site.RegularPages "Section" "posts") -}}
+{{- $statusText := dict "😊" "开心" "🤔" "思考" "💻" "写代码" "🚀" "发布" "☕" "喝咖啡" "📚" "学习" "🎧" "听歌" "🌙" "夜间模式" "🔥" "忙碌" "✨" "灵感" -}}
+{{- $emoji := $profile.status | default "☺" -}}
+{{- $statusLabel := index $statusText $emoji | default "状态 Emoji" -}}
+{{- $hidden := or (eq .Type "characters") (eq .Kind "404") -}}
+<aside class="profile-sidebar{{ if $hidden }} is-hidden{{ end }}">
+  <div class="profile-card">
+    <img class="profile-avatar" src="{{ $logo }}" alt="{{ $name }}">
+    <div class="profile-status" tabindex="0" data-status-text="{{ $statusLabel }}" aria-label="{{ $statusLabel }}">
+      <span>{{ $emoji }}</span>
+    </div>
+    <h1 class="profile-name">{{ $name }}</h1>
+    <p class="profile-username">{{ $username }}</p>
+    <ul class="profile-meta">
+      {{- range ($profile.meta | default slice) }}
+        {{- if .text }}
+      <li>
+        <iconify-icon class="meta-icon" icon="{{ .icon | default "octicon:info-16" }}"></iconify-icon>
+        {{- if .url }}
+        <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noreferrer"{{ end }}>{{ .text }}</a>
+        {{- else }}
+        <span>{{ .text }}</span>
+        {{- end }}
+      </li>
+        {{- end }}
+      {{- end }}
+      {{- if ne $profile.show_stats false }}
+      <li class="profile-stats-row">
+        <a href="/archives/">
+          <span class="profile-stat-count">{{ $postCount }}</span>
+          <span>文章</span>
+        </a>
+        <span class="profile-stat-separator">·</span>
+        <span>
+          <span class="profile-stat-count" data-comment-total>0</span>
+          <span>评论</span>
+        </span>
+        <span class="profile-stat-separator">·</span>
+        <span>
+          <span class="profile-stat-count" data-visit-total>0</span>
+          <span>访问</span>
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+    <input class="sidebar-more-toggle" id="sidebar-more-toggle" type="checkbox" hidden>
+    <label class="sidebar-more-label" for="sidebar-more-toggle">
+      <span>更多信息</span>
+      <iconify-icon icon="octicon:chevron-down-16" aria-hidden="true"></iconify-icon>
+    </label>
+    <div class="sidebar-more">
+      {{- with $sidebar.wechat_qrcode }}
+      <section class="sidebar-wechat">
+        <img src="{{ . }}" alt="公众号二维码">
+      </section>
+      {{- end }}
+      {{- $love := $sidebar.love | default dict -}}
+      {{- if and $love.enabled $love.start_date }}
+      <section class="sidebar-love" data-love-start="{{ $love.start_date }}" data-love-counter>
+        <div class="sidebar-love-heading">
+          <iconify-icon icon="octicon:heart-16" aria-hidden="true"></iconify-icon>
+          <strong>恩爱计时</strong>
+        </div>
+        <div class="love-people">
+          <figure class="love-person">
+            <img class="love-person-avatar" src="{{ $love.person_one_avatar | default $logo }}" alt="{{ $love.person_one_name | default "第一位" }}">
+            <figcaption>{{ $love.person_one_name | default "第一位" }}</figcaption>
+          </figure>
+          <span class="love-heart" aria-label="相爱">
+            <iconify-icon icon="octicon:heart-fill-16" aria-hidden="true"></iconify-icon>
+          </span>
+          <figure class="love-person">
+            <img class="love-person-avatar" src="{{ $love.person_two_avatar | default $logo }}" alt="{{ $love.person_two_name | default "第二位" }}">
+            <figcaption>{{ $love.person_two_name | default "第二位" }}</figcaption>
+          </figure>
+        </div>
+        <p class="love-duration-label">我们已经在一起</p>
+        <time class="love-duration" data-love-elapsed aria-live="polite">正在计算...</time>
+      </section>
+      {{- end }}
+      {{- if $sidebar.show_tags }}
+      <section class="sidebar-tags" data-tag-animation="{{ $sidebar.tag_animation | default "globe" }}" data-tag-limit="{{ $sidebar.tag_limit | default 40 }}" data-sidebar-tags>
+        <div class="sidebar-tags-heading">
+          <iconify-icon icon="octicon:tag-16" aria-hidden="true"></iconify-icon>
+          <strong>站点标签</strong>
+        </div>
+        <div class="sidebar-tag-sphere" aria-label="动态站点标签">
+          <div class="sidebar-tag-cloud" data-sidebar-tag-cloud></div>
+        </div>
+        <p class="sidebar-tags-empty" data-sidebar-tags-empty>暂无标签</p>
+      </section>
+      {{- end }}
+      {{- if $sidebar.show_categories }}
+      <section class="sidebar-categories" data-category-limit="{{ $sidebar.category_limit | default 20 }}" data-sidebar-categories>
+        <div class="sidebar-tags-heading sidebar-categories-heading">
+          <iconify-icon icon="octicon:tag-16" aria-hidden="true"></iconify-icon>
+          <strong>站点分类</strong>
+        </div>
+        <ul class="sidebar-category-list" data-sidebar-category-list></ul>
+        <p class="sidebar-tags-empty" data-sidebar-categories-empty>暂无分类</p>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,164 @@
+{{/*
+  生成前端要用的两个静态数据接口：
+    /data/content.json       站点/文章/标签/分类/瞬间/图库/单页
+    /data/search-index.json  站内搜索索引
+  前端 JS 会把所有 /apis/... 请求重定向到这两个文件（见 theme/js/static-api.ts），
+  所以只要这两个文件生成，贡献图、标签云、分类列表、搜索、归档筛选就能照常工作。
+*/}}
+{{- $cfg := site.Config -}}
+{{- $profile := site.Params.profile | default dict -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+
+{{- /* 分类 / 标签 名称 => 链接 映射，供文章对象内联使用 */ -}}
+{{- $catLinks := dict -}}
+{{- range $name, $taxonomy := site.Taxonomies.categories -}}
+  {{- with $taxonomy.Page -}}
+    {{- $catLinks = merge $catLinks (dict .Title ((urls.Parse .RelPermalink).Path)) -}}
+    {{- $catLinks = merge $catLinks (dict $name ((urls.Parse .RelPermalink).Path)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $tagLinks := dict -}}
+{{- range $name, $taxonomy := site.Taxonomies.tags -}}
+  {{- with $taxonomy.Page -}}
+    {{- $tagLinks = merge $tagLinks (dict .Title ((urls.Parse .RelPermalink).Path)) -}}
+    {{- $tagLinks = merge $tagLinks (dict $name ((urls.Parse .RelPermalink).Path)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $postList := slice -}}
+{{- range $posts -}}
+  {{- $cats := .Params.categories | default slice -}}
+  {{- $tags := .Params.tags | default slice -}}
+  {{- $excerpt := .Summary | plainify | chomp -}}
+  {{- if gt (len $excerpt) 120 -}}{{- $excerpt = printf "%s…" (substr $excerpt 0 120) -}}{{- end -}}
+  {{- $catObjects := slice -}}
+  {{- range $cats -}}
+    {{- $catObjects = $catObjects | append (dict "spec" (dict "displayName" .) "status" (dict "permalink" (index $catLinks . | default (printf "/categories/%s/" .)))) -}}
+  {{- end -}}
+  {{- $tagObjects := slice -}}
+  {{- range $tags -}}
+    {{- $tagObjects = $tagObjects | append (dict "spec" (dict "displayName" .) "status" (dict "permalink" (index $tagLinks . | default (printf "/tags/%s/" .)))) -}}
+  {{- end -}}
+  {{- $postList = $postList | append (dict
+      "metadata" (dict "name" (.File.UniqueID | default .RelPermalink) "creationTimestamp" (.Date.Format "2006-01-02T15:04:05Z07:00"))
+      "spec" (dict
+        "title" .Title
+        "slug" (.File.TranslationBaseName | default .RelPermalink)
+        "publishTime" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "cover" (.Params.cover | default "")
+        "categoryNames" $cats
+        "tagNames" $tags
+        "pinned" (eq .Params.pinned true))
+      "status" (dict "permalink" ((urls.Parse .RelPermalink).Path) "excerpt" $excerpt)
+      "stats" (dict "visit" (.Params.visit | default 0) "comment" (.Params.comment | default 0) "upvote" (.Params.upvote | default 0))
+      "categories" $catObjects
+      "tags" $tagObjects
+  ) -}}
+{{- end -}}
+
+{{- $tagList := slice -}}
+{{- range $name, $taxonomy := site.Taxonomies.tags -}}
+  {{- with $taxonomy.Page -}}
+    {{- $tagList = $tagList | append (dict
+        "metadata" (dict "name" .Title "creationTimestamp" (.Date.Format "2006-01-02T15:04:05Z07:00"))
+        "spec" (dict "displayName" .Title)
+        "status" (dict "permalink" ((urls.Parse .RelPermalink).Path) "postCount" (len $taxonomy.Pages))
+        "postCount" (len $taxonomy.Pages)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $catList := slice -}}
+{{- range $name, $taxonomy := site.Taxonomies.categories -}}
+  {{- with $taxonomy.Page -}}
+    {{- $catList = $catList | append (dict
+        "metadata" (dict "name" .Title "creationTimestamp" (.Date.Format "2006-01-02T15:04:05Z07:00"))
+        "spec" (dict "displayName" .Title "description" (.Params.description | default ""))
+        "status" (dict "permalink" ((urls.Parse .RelPermalink).Path) "postCount" (len $taxonomy.Pages))
+        "postCount" (len $taxonomy.Pages)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pageList := slice -}}
+{{- range where site.RegularPages "Section" "not in" (slice "posts" "characters") -}}
+  {{- $excerpt := .Summary | plainify | chomp -}}
+  {{- if gt (len $excerpt) 80 -}}{{- $excerpt = printf "%s…" (substr $excerpt 0 80) -}}{{- end -}}
+  {{- $pageList = $pageList | append (dict
+      "metadata" (dict "name" (.File.UniqueID | default .RelPermalink) "creationTimestamp" (.Date.Format "2006-01-02T15:04:05Z07:00"))
+      "spec" (dict
+        "title" .Title
+        "slug" (.File.TranslationBaseName | default .RelPermalink)
+        "template" (.Params.template | default "page.html")
+        "allowComment" false
+        "cover" (.Params.cover | default "")
+        "excerpt" $excerpt)
+      "status" (dict "permalink" ((urls.Parse .RelPermalink).Path) "excerpt" $excerpt)) -}}
+{{- end -}}
+
+{{- /* 瞬间：data/moments.yaml 可选，格式见 README */ -}}
+{{- $moments := slice -}}
+{{- range $i, $m := (hugo.Data.moments | default slice) -}}
+  {{- $moments = $moments | append (dict
+      "metadata" (dict "name" (printf "moment-%d" (add $i 1)) "creationTimestamp" (time $m.date).Format "2006-01-02T15:04:05Z07:00")
+      "spec" (dict "content" (dict "html" ($m.html | default $m.content) "raw" ($m.content | default $m.html)) "releaseTime" (time $m.date).Format "2006-01-02T15:04:05Z07:00")
+      "stats" (dict "upvote" ($m.upvote | default 0) "approvedComment" ($m.comment | default 0))
+      "status" (dict "permalink" (printf "/moments/%d/" (add $i 1)))) -}}
+{{- end -}}
+
+{{- /* 图库：data/photos.yaml 可选 */ -}}
+{{- $photos := slice -}}
+{{- range $groupIndex, $g := (hugo.Data.photos | default slice) -}}
+  {{- range $i, $p := $g.photos -}}
+    {{- $photos = $photos | append (dict
+        "metadata" (dict "name" (printf "%s-%d" ($g.slug | default (printf "album-%d" (add $groupIndex 1))) (add $i 1)) "creationTimestamp" (time $g.date).Format "2006-01-02T15:04:05Z07:00")
+        "spec" (dict "displayName" ($p.name | default "") "url" $p.url "groupName" ($g.name | default "") "description" ($p.description | default ""))
+        "status" (dict "permalink" (printf "/photos/%s/%d/" ($g.slug | default (printf "album-%d" (add $groupIndex 1))) (add $i 1)))) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $siteInfo := dict
+    "title" (site.Title)
+    "url" (strings.TrimRight "/" site.BaseURL)
+    "logo" ($profile.avatar | default "/avatar.svg")
+    "description" (site.Params.description | default site.Title) -}}
+
+{{- $payload := dict
+    "site" $siteInfo
+    "posts" $postList
+    "tags" $tagList
+    "categories" $catList
+    "moments" $moments
+    "photos" $photos
+    "singlePages" $pageList -}}
+
+{{- $contentRes := resources.FromString "data/content.json" ($payload | jsonify) -}}
+{{- $contentRes.Publish -}}
+
+{{- $search := slice -}}
+{{- range $posts -}}
+  {{- $excerpt := .Summary | plainify | chomp -}}
+  {{- if gt (len $excerpt) 120 -}}{{- $excerpt = printf "%s…" (substr $excerpt 0 120) -}}{{- end -}}
+  {{- $body := .Plain | chomp -}}
+  {{- if gt (len $body) 2000 -}}{{- $body = substr $body 0 2000 -}}{{- end -}}
+  {{- $search = $search | append (dict
+      "title" .Title
+      "permalink" ((urls.Parse .RelPermalink).Path)
+      "description" $excerpt
+      "content" $body
+      "categories" (.Params.categories | default slice)
+      "tags" (.Params.tags | default slice)) -}}
+{{- end -}}
+{{- range where site.RegularPages "Section" "not in" (slice "posts" "characters") -}}
+  {{- $excerpt := .Summary | plainify | chomp -}}
+  {{- if gt (len $excerpt) 120 -}}{{- $excerpt = printf "%s…" (substr $excerpt 0 120) -}}{{- end -}}
+  {{- $body := .Plain | chomp -}}
+  {{- if gt (len $body) 2000 -}}{{- $body = substr $body 0 2000 -}}{{- end -}}
+  {{- $search = $search | append (dict
+      "title" .Title
+      "permalink" ((urls.Parse .RelPermalink).Path)
+      "description" $excerpt
+      "content" $body
+      "categories" slice
+      "tags" slice) -}}
+{{- end -}}
+{{- $searchRes := resources.FromString "data/search-index.json" ($search | jsonify) -}}
+{{- $searchRes.Publish -}}

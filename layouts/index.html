@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{ partial "publish-data.html" . }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $pinned := where $posts "Params.pinned" true }}
+{{ $latest := first (site.Params.home.latest_count | default 4) (union $pinned $posts) }}
+{{ $english := site.Params.home.contribution_graph_english }}
+<section class="section-heading">
+  <h2>最新文章</h2>
+  <a href="/archives/">更多文章</a>
+</section>
+
+<ul class="repo-grid pinned-repos">
+  {{ range $latest }}
+  {{ partial "post-card.html" . }}
+  {{ end }}
+</ul>
+
+<div class="contrib-layout" data-contribution-root data-activity-limit="{{ site.Params.home.activity_limit | default 6 }}" data-contribution-language="{{ if $english }}en{{ else }}zh-CN{{ end }}">
+  <section class="contribution-area">
+    <div class="section-heading compact">
+      <h2 data-contribution-total>{{ if $english }}Loading contributions...{{ else }}正在加载贡献图...{{ end }}</h2>
+      <span class="contribution-source">{{ if $english }}Posts, moments, sponsors, tags, categories, and photos{{ else }}文章、瞬间、赞助、标签、分类和图库{{ end }}</span>
+    </div>
+    <div class="contribution-panel">
+      <div class="contribution-scroll">
+        <div class="contribution-months" data-contribution-months></div>
+        <div class="contribution-body">
+          <div class="contribution-weekdays" aria-hidden="true">
+            <span>{{ if $english }}Mon{{ else }}周一{{ end }}</span>
+            <span>{{ if $english }}Wed{{ else }}周三{{ end }}</span>
+            <span>{{ if $english }}Fri{{ else }}周五{{ end }}</span>
+          </div>
+          <div class="contribution-graph" data-contribution-graph role="grid" aria-label="{{ if $english }}Site contribution graph{{ else }}站点动态贡献图{{ end }}"></div>
+        </div>
+      </div>
+      <div class="contribution-footer">
+        <a href="/archives/">{{ if $english }}View all posts{{ else }}查看全部文章{{ end }}</a>
+        <div class="contribution-legend">
+          <span>{{ if $english }}Less{{ else }}少{{ end }}</span>
+          <span class="day level-0"></span>
+          <span class="day level-1"></span>
+          <span class="day level-2"></span>
+          <span class="day level-3"></span>
+          <span class="day level-4"></span>
+          <span>{{ if $english }}More{{ else }}多{{ end }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <aside class="year-nav" data-contribution-years aria-label="{{ if $english }}Contribution years{{ else }}贡献年份{{ end }}"></aside>
+
+  <section class="activity-section">
+    <h2 data-activity-heading>{{ if $english }}Site activity{{ else }}站点动态{{ end }}</h2>
+    <div data-contribution-activity>
+      <p class="activity-empty">{{ if $english }}Loading activity...{{ else }}正在加载站点动态...{{ end }}</p>
+    </div>
+    <nav class="pagination activity-pagination" data-activity-pagination hidden>
+      <button type="button" data-activity-previous>{{ if $english }}Previous{{ else }}上一页{{ end }}</button>
+      <span data-activity-page></span>
+      <button type="button" data-activity-next>{{ if $english }}Next{{ else }}下一页{{ end }}</button>
+    </nav>
+  </section>
+</div>
+{{ end }}

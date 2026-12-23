@@ -1,0 +1,8 @@
+{{- $p := . -}}
+{{- if gt $p.Paginator.TotalPages 1 }}
+<nav class="pagination">
+  {{- with $p.Paginator.Prev }}<a href="{{ .URL }}">Previous</a>{{ end }}
+  <span>{{ $p.Paginator.PageNumber }} / {{ $p.Paginator.TotalPages }}</span>
+  {{- with $p.Paginator.Next }}<a href="{{ .URL }}">Next</a>{{ end }}
+</nav>
+{{- end }}

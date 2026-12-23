@@ -1,0 +1,81 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $pag := .Paginate $posts 10 }}
+{{ $coverEnabled := ne site.Params.styles.archive_cover_enabled false }}
+<section class="repositories-page">
+  <div class="repositories-toolbar">
+    <button class="repository-search" type="button" data-search-trigger aria-label="搜索文章">Find an article...</button>
+    <div class="repository-filters" aria-label="文章筛选">
+      <button class="repository-filter-button" type="button" data-repository-filter="category" aria-expanded="false">
+        <span data-repository-filter-label>分类</span>
+        <span class="chevron"></span>
+      </button>
+      <button class="repository-filter-button" type="button" data-repository-filter="tag" aria-expanded="false">
+        <span data-repository-filter-label>标签</span>
+        <span class="chevron"></span>
+      </button>
+      <button class="repository-filter-button" type="button" data-repository-filter="sort" aria-expanded="false">
+        <span data-repository-filter-label>排序</span>
+        <span class="chevron"></span>
+      </button>
+    </div>
+  </div>
+
+  <ul class="repository-list">
+    {{ range $pag.Pages }}
+    {{ $cover := "" }}{{ if $coverEnabled }}{{ $cover = .Params.cover | default "" }}{{ end }}
+    {{ $cats := .Params.categories | default slice }}
+    <li class="repository-list-item{{ if $cover }} repository-list-item--cover{{ end }}"{{ if $cover }} style="--repository-cover: url('{{ $cover }}')"{{ end }} data-repository-title="{{ .Title }}" data-repository-date="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+      <div class="repository-list-copy">
+        <div class="repository-list-heading">
+          <h2 class="repository-list-title">
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </h2>
+          {{- with .Params.tags }}
+          <span class="repository-title-tags">
+            {{- range . }}<a class="repository-title-tag" href="/tags/{{ . | urlize }}/">{{ . }}</a>{{ end }}
+          </span>
+          {{- end }}
+        </div>
+        <p class="repository-list-desc">{{ with .Summary }}{{ . | plainify | truncate 120 }}{{ else }}暂无文章摘要{{ end }}</p>
+        <div class="repository-list-meta">
+          <span class="language-dot"></span>
+          {{- with $cats }}
+          <a href="/categories/{{ index . 0 | urlize }}/">{{ index . 0 }}</a>
+          {{- else }}
+          <span>未分类</span>
+          {{- end }}
+          <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">Updated {{ .Date.Format "1月2日" }}</time>
+        </div>
+      </div>
+      <div class="repository-side">
+        <div class="repository-action-group" aria-label="文章操作">
+          <a class="repository-action-button" href="{{ .RelPermalink }}#comments"><span>评论</span></a>
+        </div>
+        <div class="repository-engagement" data-repository-post-name="{{ .File.ContentBaseName }}" aria-label="文章互动：0 次访问，0 条评论">
+          <span class="repository-engagement-metric" data-engagement-kind="visit" data-engagement-count="0" data-visit-path="{{ .RelPermalink }}" title="访问量">
+            <iconify-icon icon="octicon:eye-16" aria-hidden="true"></iconify-icon>
+            <span class="repository-engagement-value">0</span>
+          </span>
+          <span class="repository-engagement-metric" data-engagement-kind="comment" data-engagement-count="0" data-comment-path="{{ .RelPermalink }}" title="评论数">
+            <iconify-icon icon="octicon:comment-16" aria-hidden="true"></iconify-icon>
+            <span class="repository-engagement-value">0</span>
+          </span>
+        </div>
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+
+{{ partial "pagination.html" . }}
+
+<nav class="post-side-actions" aria-label="页面快捷操作">
+  <button class="post-side-action post-back-to-top" type="button" data-back-to-top aria-label="回到顶部" title="回到顶部" hidden>
+    <iconify-icon icon="icon-park-outline:to-top" aria-hidden="true"></iconify-icon>
+  </button>
+  <button class="post-side-action post-scroll-bottom" type="button" data-scroll-bottom aria-label="直达底部" title="直达底部">
+    <iconify-icon icon="icon-park-outline:to-bottom" aria-hidden="true"></iconify-icon>
+  </button>
+</nav>
+{{ end }}

@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{ if eq .Section "posts" }}
+<article>
+  <header class="article-header{{ with .Params.cover }} article-header--cover{{ end }}"{{ with .Params.cover }} style="--article-cover: url('{{ . }}')"{{ end }}>
+    <h1 class="article-title">{{ .Title }}</h1>
+    <div class="article-meta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{- with .Params.categories }}
+      <span>&nbsp;·&nbsp;{{ range $index, $cat := . }}{{ if $index }}、{{ end }}<a class="category" href="/categories/{{ $cat | urlize }}/">{{ $cat }}</a>{{ end }}</span>
+      {{- end }}
+    </div>
+  </header>
+
+  <div class="article-content">{{ .Content }}</div>
+
+  {{- with .Params.tags }}
+  <div class="article-tags">
+    {{- range . }}
+    <a class="tag" href="/tags/{{ . | urlize }}/">{{ . }}</a>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <nav class="post-nav">
+    <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+    <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+  </nav>
+</article>
+
+<nav class="post-side-actions" aria-label="文章快捷操作">
+  <button class="post-side-action post-back-to-top" type="button" data-post-back-to-top aria-label="回到顶部" title="回到顶部" disabled>
+    <iconify-icon icon="icon-park-outline:to-top" aria-hidden="true"></iconify-icon>
+  </button>
+  <button class="post-side-action post-scroll-bottom" type="button" data-post-scroll-bottom aria-label="直达底部" title="直达底部">
+    <iconify-icon icon="icon-park-outline:to-bottom" aria-hidden="true"></iconify-icon>
+  </button>
+  <a class="post-side-action" href="#comments" aria-label="查看评论" title="评论">
+    <iconify-icon icon="octicon:comment-16" aria-hidden="true"></iconify-icon>
+  </a>
+</nav>
+
+<div id="comments">
+  {{ partial "comments.html" "Post" }}
+</div>
+{{ else }}
+<article>
+  <header class="article-header">
+    <h1 class="article-title">{{ .Title }}</h1>
+  </header>
+  <div class="article-content">{{ .Content }}</div>
+</article>
+{{- if site.Params.comments.enabled }}
+<div id="page-comments">
+  {{ partial "comments.html" "SinglePage" }}
+</div>
+{{- end }}
+{{ end }}
+{{ end }}

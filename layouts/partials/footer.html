@@ -1,0 +1,71 @@
+{{- $p := site.Params -}}
+{{- $footer := $p.footer | default dict -}}
+{{- $haloText := $footer.halo_text -}}
+{{- if not $haloText }}{{ $haloText = "Hugo 强力驱动" }}{{ end -}}
+{{- $order := $footer.order | default (slice "copyright" "halo" "records" "provider" "runtime") -}}
+<footer class="site-footer">
+  <div class="footer-inner">
+    {{- range $order }}
+      {{- if eq . "copyright" }}
+      <span class="footer-copyright">
+        <span aria-hidden="true">©</span>
+        <span>{{ now.Format "2006" }}</span>
+        <strong>{{ site.Title }}</strong>
+        <span>保留所有权利</span>
+      </span>
+      {{- else if eq . "halo" }}
+      <span class="footer-halo">{{ $haloText }}</span>
+      {{- else if eq . "records" }}
+        {{- if or $footer.icp_number $footer.public_security_number }}
+      <div class="footer-records">
+          {{- with $footer.icp_number }}
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          <svg class="footer-icp-icon" viewBox="0 0 1024 1024" aria-hidden="true">
+            <path d="M893.866667 224c-44.8-14.933333-134.4-44.8-179.2-66.133333-89.6-44.8-123.733333-74.666667-157.866667-100.266667-12.8-10.666667-27.733333-14.933333-44.8-14.933333s-32 4.266667-44.8 12.8c-34.133333 25.6-68.266667 55.466667-157.866667 100.266666-44.8 21.333333-134.4 51.2-179.2 66.133334-29.866667 10.666667-46.933333 36.266667-44.8 66.133333 8.533333 98.133333 32 288 89.6 405.333333 68.266667 134.4 236.8 238.933333 302.933334 279.466667 10.666667 6.4 21.333333 8.533333 34.133333 8.533333s23.466667-2.133333 34.133333-8.533333c66.133333-40.533333 234.666667-145.066667 302.933334-279.466667 57.6-117.333333 81.066667-307.2 89.6-401.066666 2.133333-32-17.066667-59.733333-44.8-68.266667z" />
+          </svg>
+          <span>{{ . }}</span>
+        </a>
+          {{- end }}
+          {{- with $footer.public_security_number }}
+        <a href="https://beian.mps.gov.cn/#/query/webSearch" target="_blank" rel="noopener noreferrer">
+          <svg class="footer-public-security-icon" viewBox="0 0 1024 1024" aria-hidden="true">
+            <path d="M956.48 263.872l-2.752-24.064-24.384-0.96c-3.648-0.064-91.776-4.672-103.616-108.736l-1.984-17.28-16.384-6.08C517.248 0.064 517.504 0.192 509.632 0.064L501.504 0.064l-4.48 2.816C487.36 6.4 440.512 23.68 214.784 106.816L198.464 112.896l-1.984 17.28C184.832 231.168 101.888 238.464 92.672 238.848L68.544 239.808 65.6 263.872c-0.64 5.696-62.336 571.264 426.752 758.272L497.344 1024l27.584 0 4.928-1.856C1018.88 835.136 957.12 269.568 956.48 263.872z" />
+          </svg>
+          <span>{{ . }}</span>
+        </a>
+          {{- end }}
+      </div>
+        {{- end }}
+      {{- else if eq . "provider" }}{{ if or $footer.provider_name $footer.provider_logo }}
+      <span class="footer-provider-service">
+        <iconify-icon icon="material-symbols:cloud-outline" aria-hidden="true"></iconify-icon>
+        {{- if $footer.provider_url }}
+        <a href="{{ $footer.provider_url }}" target="_blank" rel="noopener noreferrer">
+          {{- if $footer.provider_logo }}
+          <img src="{{ $footer.provider_logo }}" alt="{{ $footer.provider_name | default "云服务商" }}">
+          {{- else }}
+          <span>{{ $footer.provider_name }}</span>
+          {{- end }}
+        </a>
+        {{- else }}
+        <span class="footer-provider-static">
+          {{- if $footer.provider_logo }}
+          <img src="{{ $footer.provider_logo }}" alt="{{ $footer.provider_name | default "云服务商" }}">
+          {{- else }}
+          <span>{{ $footer.provider_name }}</span>
+          {{- end }}
+        </span>
+        {{- end }}
+      </span>
+      {{- end }}{{- else if eq . "runtime" }}
+        {{- with $footer.site_start_time }}
+      <span class="footer-runtime">
+        <iconify-icon icon="mingcute:time-line" aria-hidden="true"></iconify-icon>
+        <span>已运行</span>
+        <strong data-site-runtime data-start="{{ . }}" aria-live="off">0 天 00 时 00 分 00 秒</strong>
+      </span>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </div>
+</footer>

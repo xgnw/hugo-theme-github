@@ -1,0 +1,22 @@
+{{- $p := site.Params -}}
+{{- $profile := $p.profile | default dict -}}
+{{- $logo := $profile.avatar | default $p.logo | default "/avatar.svg" -}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{- with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+{{- if .IsHome }}
+<title>{{ site.Title }}</title>
+{{- else }}
+<title>{{ .Title }} - {{ site.Title }}</title>
+{{- end }}
+<link rel="icon" href="{{ $logo }}">
+<script src="/assets/local-icons.js"></script>
+<script type="module" src="/assets/main.js"></script>
+{{- if .IsHome }}<script type="module" src="/assets/index.js"></script>{{ end }}
+{{- if eq .Type "posts" }}<script type="module" src="/assets/post.js"></script>{{ end }}
+{{- if eq .Type "characters" }}
+<link rel="stylesheet" href="/characters/characters.css">
+<script src="/characters/characters.js" defer></script>
+{{- end }}
+<link rel="stylesheet" href="/assets/main.css">
+{{- with site.Params.customCSS }}<link rel="stylesheet" href="{{ . }}">{{ end }}
