@@ -32,7 +32,7 @@ title = "我的博客"
 theme = "hugo-theme-github"
 
 [permalinks]
-  posts = "/posts/:slug/"
+  posts = "/:slug.html"
 
 [taxonomies]
   tag = "tags"

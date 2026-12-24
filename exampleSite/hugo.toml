@@ -22,7 +22,7 @@ summaryLength = 120
     noClasses = false
 
 [permalinks]
-  posts = "/posts/:slug/"
+  posts = "/:slug.html"
 
 [taxonomies]
   tag = "tags"
