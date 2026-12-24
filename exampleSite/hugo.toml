@@ -153,7 +153,8 @@ summaryLength = 120
 
   # ---------------- 首页 ----------------
   [params.home]
-    latest_count = 4
+    # 首页「最新文章」显示几篇；建议与分页 pagination.pagerSize 保持一致（0 = 用默认 10）
+    latest_count = 10
     contribution_graph = true
     contribution_graph_english = false
     activity_limit = 6

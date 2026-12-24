@@ -2,7 +2,11 @@
 {{ partial "publish-data.html" . }}
 {{ $posts := where site.RegularPages "Section" "posts" }}
 {{ $pinned := where $posts "Params.pinned" true }}
-{{ $latest := first (site.Params.home.latest_count | default 4) (union $pinned $posts) }}
+{{/* 首页最新文章篇数：home.latest_count 优先；为 0 或未填时用 10（建议与分页 pagination.pagerSize 保持一致） */}}
+{{ $count := 10 }}
+{{ with site.Params.home }}{{ $count = .latest_count | default 10 }}{{ end }}
+{{ if le $count 0 }}{{ $count = 10 }}{{ end }}
+{{ $latest := first $count (union $pinned $posts) }}
 {{ $english := site.Params.home.contribution_graph_english }}
 <section class="section-heading">
   <h2>最新文章</h2>
