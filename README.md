@@ -9,6 +9,16 @@
 > - Hexo 版主题：[`hexo-theme-github`](https://github.com/xgnw/hexo-theme-github)
 
 
+## 配套图形客户端（推荐）
+
+不想敲命令的话，可以配一个桌面客户端写文章、改站点与主题参数、看实时预览：
+
+- **[Hugo Publisher](https://github.com/aligoren/hugo-publish)** —— 开源（MIT）的 Hugo 桌面客户端，同样是 **Tauri + React + Rust** 的技术栈，Windows / macOS / Linux 都有构建。带 Markdown 可视化编辑、前置元数据表单、`hugo server` 实时预览和 git 发布，作者主要在 Windows 上日用。
+- **[Hugo Studio](https://github.com/hugo-tools/hugo-studio)** —— 功能更全的 Tauri 2 桌面端（MIT）：内容树、菜单可视化编辑、data 文件表格化编辑、主题参数表单、内置 `hugo server` 预览和完整 git 操作，并且尽量不改动你文件里的注释与格式。Windows 有 NSIS 安装包。
+- 本站另有一个自用的 Tauri 客户端 **星阁 / Xignew**（源码在 [`blog`](https://github.com/xgnw/blog) 仓库的 `desktop-tauri/`），只针对本站 `content/` 的数据结构，不通用，仅供参考。
+
+> 主题本身不依赖任何客户端，`hugo` 命令行一样能出站。
+
 ## 环境要求
 
 - Hugo **0.120.0** 及以上（Extended 版更稳妥，`time` / `jsonify` / `resources.FromString` 都用得到）
