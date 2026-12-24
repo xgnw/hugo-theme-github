@@ -25,7 +25,7 @@
           {{- $active = or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (hasPrefix $.RelPermalink .URL) -}}
         {{- end -}}
         {{- $icon := partial "menu-icon.html" .URL -}}
-        <a class="{{ if $active }}is-active{{ end }}" data-menu-href="{{ .URL }}" href="{{ .URL }}" target="_self">
+        <a class="{{ if $active }}is-active{{ end }}" data-menu-href="{{ .URL }}" title="{{ .Name }}" href="{{ .URL }}" target="_self">
           <iconify-icon class="tab-icon" icon="{{ $icon | safeURL }}"></iconify-icon>
           <span>{{ .Name }}</span>
           {{- if and (hasPrefix .URL "/archives") (ne $p.menu_show_post_count false) -}}
